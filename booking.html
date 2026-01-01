@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+    <nav class="nav"><a class="logo" href="index.html">Book<span>Tickets.in</span></a></nav>
+    <div class="container" style="text-align:center;">
+        <h2 id="dynamic-title">Select Seats</h2>
+        <script>document.getElementById('dynamic-title').innerText = "Booking for: " + localStorage.getItem('active_name');</script>
+        <div class="screen"></div>
+        <div class="seat-grid">
+            <script>for(let i=0; i<60; i++) document.write(`<div class="seat" onclick="selectSeat(this, 350)"></div>`)</script>
+        </div>
+        <div style="background:var(--glass); padding:20px; border-radius:15px; display:inline-block; border:1px solid var(--border);">
+            <h2>Total: ₹<span id="display-total">0</span></h2>
+            <a href="food-store.html" class="btn" style="width:200px; margin-top:15px;">Add Snacks</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

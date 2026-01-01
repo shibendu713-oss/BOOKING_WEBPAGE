@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+    <div id="download-overlay" class="overlay">
+        <div class="tick-large">✓</div>
+        <h1>Ticket Downloaded Successfully!</h1>
+    </div>
+
+    <div id="ticket-modal" class="ticket-modal">
+        <div class="ticket-card">
+            <h2 id="t-name" style="margin-bottom:10px;">Ticket</h2>
+            <p id="t-id" style="color:#888; font-size:11px;"></p>
+            
+            <div class="qr-code-box"></div>
+            
+            <button class="btn" style="background:var(--success);" onclick="executeDownload()">Download PDF</button>
+            <button class="btn" style="background:grey; margin-top:10px;" onclick="document.getElementById('ticket-modal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="logo" href="index.html">Book<span>Tickets.in</span></a>
+        <div class="nav-links"><a href="movies.html">Movies</a><a href="sports.html">Sports</a><a href="profile.html">History</a></div>
+    </nav>
+
+    <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+            <h1 style="font-size:2.5rem;">Booking History</h1>
+            <button onclick="clearHistory()" style="background:none; color:red; border:1px solid red; padding:8px 15px; border-radius:10px; cursor:pointer; font-weight:bold;">🗑 Reset History</button>
+        </div>
+        <div id="history-box"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function clearHistory() {
+            if(confirm("Are you sure you want to clear your actual booking history?")) {
+                localStorage.removeItem('nex_booking_history');
+                location.reload();
+            }
+        }
+
+        const historyData = JSON.parse(localStorage.getItem('nex_booking_history')) || [];
+        const box = document.getElementById('history-box');
+
+        if(historyData.length === 0) {
+            box.innerHTML = "<h3>No bookings found yet.</h3>";
+        } else {
+            box.innerHTML = historyData.reverse().map((item) => `
+                <div class="card" style="text-align:left; padding:25px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <span style="background:var(--primary); padding:3px 10px; border-radius:5px; font-size:11px;">${item.category}</span>
+                        <h2 style="margin-top:10px;">${item.name}</h2>
+                        <p style="color:#888; font-size:12px;">${item.date}</p>
+                    </div>
+                    <div style="text-align:right;">
+                        <h1 style="color:var(--success)">₹${item.amount}</h1>
+                        <button class="btn" style="width:160px;" onclick="openPreview('${item.name}')">Get Ticket</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openPreview(name) {
+            document.getElementById('t-name').innerText = name;
+            document.getElementById('t-id').innerText = "NX-" + Math.floor(Math.random()*1000000);
+            document.getElementById('ticket-modal').style.display = 'flex';
+        }
+        // --- EXISTING HISTORY LOADING CODE ---
+// (Leave your openPreview function here)
+
+// ADD THESE BELOW EVERYTHING ELSE IN THE PROFILE SCRIPT:
+function clearHistory() {
+    document.getElementById('delete-warning-gate').style.display = 'flex';
+}
+
+function closeWarningGate() {
+    document.getElementById('delete-warning-gate').style.display = 'none';
+}
+
+function confirmDeleteHistory() {
+    closeWarningGate(); // Hide warning
+    localStorage.removeItem('nex_booking_history'); // Delete Data
+    
+    const successOverlay = document.getElementById('delete-success-overlay');
+    successOverlay.style.display = 'flex'; // Show Green Tick
+    
+    setTimeout(() => {
+        successOverlay.style.display = 'none';
+        location.reload(); // Refresh page to show empty state
+    }, 2500);
+}
+    </script>
+<div id="delete-warning-gate" class="overlay" style="display: none; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);">
+        <div class="card" style="width: 350px; padding: 40px; border: 1px solid #ef4444; margin: auto;">
+            <div style="font-size: 50px; margin-bottom: 10px;">⚠️</div>
+            <h2 style="color: #ef4444;">Are you sure?</h2>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin: 15px 0;">This action will permanently delete all records. You cannot undo this.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn" style="background: #ef4444;" onclick="confirmDeleteHistory()">Yes, Delete Everything</button>
+                <button class="btn" style="background: #334155;" onclick="closeWarningGate()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-success-overlay" class="overlay" style="display: none;">
+        <div class="tick-large">✓</div>
+        <h1 style="margin-top: 20px;">History Deleted Successfully!</h1>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+   <nav class="nav"><a class="logo" href="index.html">Book<span>Tickets.in</span></a>
+        <div class="nav-links"><a href="movies.html">Movies</a><a href="sports.html">Sports</a><a href="profile.html">History</a><a href="javascript:void(0)" class="admin-link" onclick="adminAccess()">Admin</a></div>
+    </nav>
+    <div class="container" style="text-align:center; padding-top:100px;">
+        <h1 style="font-size:5rem;">Book<span style="color:var(--primary)">Tickets.in</span></h1>
+        <p style="font-size:1.5rem; color:#94a3b8;">Experience Movies & Sports Like Never Before.</p><br>
+        <div style="display:flex; gap:20px; justify-content:center; margin-top:30px;">
+            <a href="movies.html" class="btn" style="width:200px;">Book Movies</a>
+            <a href="sports.html" class="btn" style="width:200px; background:#fff; color:#000;">Book Sports</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+<div id="admin-gate" class="overlay" style="display: none; backdrop-filter: blur(20px); background: rgba(0,0,0,0.8);">
+    <div class="card" style="width: 350px; padding: 40px; border: 1px solid var(--primary); background: rgba(15, 23, 42, 0.95);">
+        <div style="font-size: 50px; margin-bottom: 10px;">🛡️</div>
+        <h2 style="letter-spacing: 2px; margin-bottom: 5px;">RESTRICTED</h2>
+        <p style="color: #64748b; font-size: 0.8rem; margin-bottom: 25px;">Enter Admin Credentials</p>
+        
+        <div id="pin-display" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px;">
+            <div class="pin-dot" style="width: 15px; height: 15px; border: 2px solid var(--primary); border-radius: 50%;"></div>
+            <div class="pin-dot" style="width: 15px; height: 15px; border: 2px solid var(--primary); border-radius: 50%;"></div>
+            <div class="pin-dot" style="width: 15px; height: 15px; border: 2px solid var(--primary); border-radius: 50%;"></div>
+            <div class="pin-dot" style="width: 15px; height: 15px; border: 2px solid var(--primary); border-radius: 50%;"></div>
+        </div>
+
+        <input type="password" id="admin-pin-hidden" maxlength="4" autofocus 
+               style="opacity: 0; position: absolute; pointer-events: none;">
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+            <button class="btn" onclick="checkAdminPin()">Login to Dashboard</button>
+            <button class="btn" style="background: none; color: #94a3b8; font-size: 0.7rem;" onclick="closeAdminGate()">Go Back</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
